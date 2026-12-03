@@ -4,21 +4,85 @@
 
 :root {
   font-family: 'Times New Roman', Times, serif;
-  color: #202b45;
-  background: #f4f3ed;
+
   font-synthesis: none;
 }
 
 body {
   margin: 0;
+}
+.page {
+  --surface: #fff;
+  --accent: #2457d6;
+  --muted: #596377;
+  --line: #cbd2df;
+  --tile: #f8faff;
+  --tint: #e9eef9;
+  --hover: #dbe5fc;
+  --win: #187044;
+  color: #202b45;
+  background-color: #f4f3ed;
+  min-height: 100vh;
+  padding: clamp(24px, 5vw, 52px) 0;
   min-width: 320px;
   background-image:
     linear-gradient(#202b4506 1px, transparent 1px),
     linear-gradient(90deg, #202b4506 1px, transparent 1px);
   background-size: 28px 28px;
 }
+.page[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: #222c40;
+  --accent: #a7c3ff;
+  --muted: #bdc8dc;
+  --line: #53617a;
+  --tile: #28354c;
+  --tint: #354765;
+  --hover: #405474;
+  --win: #89dea9;
+  color: #edf2ff;
+  background-color: #171d29;
+}
+.heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.secondary[aria-pressed='true'] {
+  background: var(--tint);
+}
+.scoreboard output {
+  font-weight: bold;
+}
+.catalog {
+  margin-top: 20px;
+}
+.catalog h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.catalog p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+.catalog label {
+  margin-top: 16px;
+}
+.catalog select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: inherit;
+  background: var(--surface);
+}
+.catalog button {
+  margin-top: 14px;
+}
 
 button,
+select,
 input {
   font: inherit;
 }
@@ -30,6 +94,7 @@ button:disabled {
   opacity: 0.5;
 }
 button:focus-visible,
+select:focus-visible,
 input:focus-visible {
   outline: 3px solid #e7a449;
   outline-offset: 4px;
@@ -39,7 +104,7 @@ input:focus-visible {
 }
 .game {
   width: min(100% - 40px, 620px);
-  margin: 52px auto;
+  margin: 0 auto;
 }
 .heading {
   margin-bottom: 30px;
@@ -57,17 +122,17 @@ h1 {
   line-height: 1.1;
 }
 h1 span {
-  color: #2457d6;
+  color: var(--accent);
 }
 .heading > p:last-child {
   margin-bottom: 0;
-  color: #626b7c;
+  color: var(--muted);
 }
 .board {
   padding: 28px;
-  border: 1px solid #dce0e7;
+  border: 1px solid var(--line);
   border-radius: 20px;
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 12px 32px #202b4508;
 }
 .scoreboard {
@@ -90,7 +155,7 @@ h1 span {
   font-size: 13px;
   font-weight: 600;
 }
-.target strong {
+.target output {
   font-size: 64px;
   line-height: 1.15;
 }
@@ -99,13 +164,13 @@ h1 span {
   flex-direction: column;
   gap: 8px;
 }
-.current strong {
+.current output {
   font-size: 44px;
   line-height: 1;
 }
 .current > span:last-child {
   font-size: 13px;
-  color: #626b7c;
+  color: var(--muted);
 }
 .selection {
   margin: 28px 0 22px;
@@ -122,7 +187,7 @@ h2 {
 .selection h2 span {
   font-size: 12px;
   font-weight: 400;
-  color: #626b7c;
+  color: var(--muted);
 }
 ul {
   display: grid;
@@ -140,9 +205,9 @@ li {
   justify-content: space-between;
   align-items: center;
   padding: 14px 12px;
-  border: 1px solid #dce0e7;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  background: #f8faff;
+  background: var(--tile);
 }
 li strong {
   font-size: 28px;
@@ -153,18 +218,18 @@ li button {
   padding: 0;
   border: 0;
   border-radius: 6px;
-  background: #e9eef9;
-  color: #2457d6;
+  background: var(--tint);
+  color: var(--accent);
   font-size: 23px;
 }
 li button:hover {
-  background: #dbe5fc;
+  background: var(--hover);
 }
 .empty {
   padding: 18px;
-  border: 1px dashed #cbd2df;
+  border: 1px dashed var(--line);
   border-radius: 10px;
-  color: #626b7c;
+  color: var(--muted);
   text-align: center;
   font-size: 14px;
   line-height: 1.6;
@@ -183,10 +248,10 @@ input {
   width: 100%;
   min-width: 0;
   padding: 13px 14px;
-  border: 1px solid #cbd2df;
+  border: 1px solid var(--line);
   border-radius: 8px;
   color: inherit;
-  background: white;
+  background: var(--surface);
 }
 input::placeholder {
   color: #7a8291;
@@ -214,10 +279,10 @@ input::placeholder {
   margin: 14px 0 18px;
   font-size: 14px;
   line-height: 1.5;
-  color: #626b7c;
+  color: var(--muted);
 }
 .message.success {
-  color: #187044;
+  color: var(--win);
   font-weight: 600;
 }
 .board-footer {
@@ -226,26 +291,26 @@ input::placeholder {
   align-items: center;
   gap: 12px;
   padding-top: 18px;
-  border-top: 1px solid #e8ebf0;
+  border-top: 1px solid var(--line);
 }
 .board-footer > span {
   max-width: 180px;
   font-size: 12px;
   line-height: 1.5;
-  color: #626b7c;
+  color: var(--muted);
 }
 .secondary {
   flex-shrink: 0;
   padding: 9px 12px;
-  border: 1px solid #dce0e7;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: white;
-  color: #2457d6;
+  background: var(--surface);
+  color: var(--accent);
   font-size: 13px;
   font-weight: 600;
 }
 .secondary:hover {
-  background: #f3f6fc;
+  background: var(--hover);
 }
 .rules {
   margin: 24px 4px 0;
@@ -255,7 +320,7 @@ input::placeholder {
 }
 .rules p {
   margin: 0;
-  color: #626b7c;
+  color: var(--muted);
   font-size: 14px;
   line-height: 1.7;
 }
@@ -263,7 +328,7 @@ input::placeholder {
 @media (max-width: 480px) {
   .game {
     width: calc(100% - 28px);
-    margin: 28px auto;
+    margin: 0 auto;
   }
   .board {
     padding: 20px;
@@ -274,7 +339,7 @@ input::placeholder {
   .target {
     padding: 16px;
   }
-  .target strong {
+  .target output {
     font-size: 54px;
   }
   .input-row button {

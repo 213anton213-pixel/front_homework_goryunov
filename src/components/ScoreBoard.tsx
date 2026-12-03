@@ -10,11 +10,15 @@ export default function ScoreBoard({ target, numbers }: ScoreBoardProps) {
     <div className="scoreboard">
       <div className="target">
         <span>Ваша цель</span>
-        <strong id="target">{target}</strong>
+        <output id="target" aria-label="Ваша цель">
+          {target}
+        </output>
       </div>
       <div className="current">
         <span>Сейчас в сумме</span>
-        <strong id="sum">{getSum(numbers)}</strong>
+        <output id="sum" aria-label="Сейчас в сумме">
+          {getSum(numbers)}
+        </output>
         <span id="count">Выбрано {numbers.length} из 3</span>
       </div>
     </div>

@@ -1,7 +1,10 @@
+import type { Group } from './partner.ts';
+
 export type GameState = {
   target: number;
   numbers: readonly number[];
   draft: string;
+  challenge?: { group: Group; id: number };
 };
 
 export type GameResult = {
