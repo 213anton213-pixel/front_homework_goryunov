@@ -1,4 +1,4 @@
-import test from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { isWon } from '../src/game.ts';
 import { createSession, reduceGame } from '../src/state.ts';

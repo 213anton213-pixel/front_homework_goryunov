@@ -1,4 +1,4 @@
-import test from 'node:test';
+import { test, vi } from 'vitest';
 import assert from 'node:assert/strict';
 import {
   createGame,
@@ -15,6 +15,18 @@ test('новая игра начинается с достижимой цель�
   assert.ok(state.target >= 6 && state.target <= 24);
   assert.deepEqual(state.numbers, []);
   assert.equal(state.draft, '');
+});
+
+test('обычная партия может выбрать обе границы диапазона целей', () => {
+  const random = vi.spyOn(Math, 'random');
+  try {
+    random.mockReturnValue(0);
+    assert.equal(createGame().target, 6);
+    random.mockReturnValue(1 - Number.EPSILON);
+    assert.equal(createGame().target, 24);
+  } finally {
+    random.mockRestore();
+  }
 });
 
 test('добавлять можно только целые числа от 1 до 9', () => {

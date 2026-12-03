@@ -1,4 +1,4 @@
-import test, { afterEach, beforeEach } from 'node:test';
+import { test, afterEach, beforeEach } from 'vitest';
 import assert from 'node:assert/strict';
 import { isWon, type GameState } from '../src/game.ts';
 import { loadGame, saveGame, SAVE_KEY } from '../src/storage.ts';
@@ -76,6 +76,23 @@ test('сохранение из ДЗ №2 загружается без изме
 
 test('без сохранения начинается новая игра', () => {
   assertFreshGame();
+});
+
+test('неизвестный тип задания не стирает корректные ходы', () => {
+  storage.setItem(
+    SAVE_KEY,
+    JSON.stringify({
+      target: 14,
+      numbers: [2, 5],
+      draft: '7',
+      challenge: { group: 'old-type', id: 59 },
+    }),
+  );
+  const game = loadGame();
+  assert.equal(game.challenge, undefined);
+  assert.equal(game.target, 14);
+  assert.deepEqual(game.numbers, [2, 5]);
+  assert.equal(game.draft, '7');
 });
 
 test('повреждённый JSON заменяется новой игрой', () => {
