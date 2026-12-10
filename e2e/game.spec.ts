@@ -11,10 +11,12 @@ test('игрок проходит задание, восстанавливает
   page,
 }) => {
   await page.goto('/');
-  const cards = page.getByRole('combobox', { name: 'Покемон', exact: true });
-  const arcanine = cards.getByRole('option', { name: /arcanine/i });
-  await cards.selectOption({ label: await arcanine.innerText() });
+  await page
+    .getByRole('link', { name: 'Каталог заданий', exact: true })
+    .click();
+  await page.getByRole('link', { name: /arcanine/i }).click();
   await page.getByRole('button', { name: 'Начать задание' }).click();
+  await expect(page).toHaveURL('/');
 
   const target = page.getByLabel('Ваша цель', { exact: true });
   const sum = page.getByLabel('Сейчас в сумме', { exact: true });
@@ -71,8 +73,12 @@ test('при сбое партнёра можно играть и повтори
   const endpoint = '**/mock-api/type/**';
   await page.route(endpoint, (route) => route.fulfill({ status: 503 }));
   await page.goto('/');
+  await page
+    .getByRole('link', { name: 'Каталог заданий', exact: true })
+    .click();
   const retry = page.getByRole('button', { name: 'Повторить' });
   await expect(retry).toBeVisible();
+  await page.getByRole('link', { name: 'Игра', exact: true }).click();
   const theme = page.getByRole('button', { name: 'Тёмная тема' });
   await theme.click();
   const input = page.getByRole('textbox', { name: 'Какое число добавим?' });
@@ -80,12 +86,15 @@ test('при сбое партнёра можно играть и повтори
   await input.press('Enter');
   await input.fill('8');
 
+  await page
+    .getByRole('link', { name: 'Каталог заданий', exact: true })
+    .click();
+  await expect(retry).toBeVisible();
   await page.unroute(endpoint);
   await retry.click();
-  await expect(
-    page.getByRole('combobox', { name: 'Покемон', exact: true }),
-  ).toBeVisible();
+  await expect(page.getByRole('link', { name: /arcanine/i })).toBeVisible();
   await expect(retry).toHaveCount(0);
+  await page.getByRole('link', { name: 'Игра', exact: true }).click();
   await expect(
     page.getByRole('button', { name: 'Удалить число 4' }),
   ).toBeVisible();
